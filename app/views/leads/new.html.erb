@@ -1,0 +1,35 @@
+<div class="container" style="max-width: 900px; margin: 40px auto;">
+  <h1>Request a dataset / Book a demo</h1>
+  <%= form_with model: @lead, url: leads_path, local: true do |f| %>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div>
+        <%= f.label :name %>
+        <%= f.text_field :name, required: true, class: 'input' %>
+      </div>
+      <div>
+        <%= f.label :email %>
+        <%= f.email_field :email, required: true, class: 'input' %>
+      </div>
+      <div>
+        <%= f.label :company %>
+        <%= f.text_field :company, class: 'input' %>
+      </div>
+      <div>
+        <%= f.label :service_interest, 'Service interest' %>
+        <%= f.text_field :service_interest, placeholder: 'Collection, Cleaning, Transformation, …', class: 'input' %>
+      </div>
+      <div style="grid-column:1 / -1;">
+        <%= f.label :dataset_interest, 'Dataset interest' %>
+        <%= f.text_field :dataset_interest, placeholder: 'Places/Business, countries, categories, fields', class: 'input' %>
+      </div>
+      <div style="grid-column:1 / -1;">
+        <%= f.label :message, 'Requirements / notes' %>
+        <%= f.text_area :message, rows: 6, class: 'input' %>
+      </div>
+    </div>
+    <div style="margin-top:16px; display:flex; gap:12px;">
+      <%= f.submit 'Send request', class: 'btn' %>
+      <%= link_to 'Cancel', root_path %>
+    </div>
+  <% end %>
+</div>
